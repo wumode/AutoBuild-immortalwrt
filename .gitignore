@@ -1,0 +1,4 @@
+/openwrt/
+*.bak-*
+*.log
+.DS_Store

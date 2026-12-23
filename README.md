@@ -1,4 +1,29 @@
 
+## 当前配置（2026-12，immortalwrt 25.12）
+
+- 源码分支：`immortalwrt/immortalwrt` 的 `openwrt-25.12`（apk 包管理器）
+- `.config`：基于 25.12 重新生成的 x86/64 配置（549 个包），已关闭内核 DEBUG_INFO、启用 ccache
+- `diy-part2.sh`：适配 25.12，移除旧版 golang/adguardhome 替换，预置 OpenClash 的 mihomo v1.19.35 内核
+- 默认管理地址：`192.168.0.1`，默认主题 argon
+- 相比旧配置移除：filebrowser、i915/DRM 固件与驱动、蓝牙/HID 输入驱动、opkg 等
+- 相比旧配置新增：ttyd、sqm、vnstat2、acme、watchcat、commands、btop 等
+
+### 本地编译
+
+```bash
+git clone --depth 1 -b openwrt-25.12 https://github.com/immortalwrt/immortalwrt openwrt
+cd openwrt
+./scripts/feeds update -a
+./scripts/feeds install -a
+cp ../.config .config
+bash ../diy-part2.sh
+make defconfig
+make download -j$(nproc)
+make -j$(nproc)
+```
+
+编译产物位于 `openwrt/bin/targets/x86/64/`。
+
 # 源码地址
 
 - 官方源码：    https://github.com/openwrt/openwrt      
